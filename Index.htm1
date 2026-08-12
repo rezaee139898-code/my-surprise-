@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک سؤال مهم 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(130, 50, 255, .20), transparent 35%),
+        linear-gradient(135deg, #050719, #0b0920 50%, #120725);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: min(92%, 430px);
+    text-align: center;
+    padding: 35px 22px;
+    border: 1px solid rgba(170, 80, 255, .3);
+    border-radius: 28px;
+    background: rgba(10, 8, 30, .72);
+    box-shadow:
+        0 0 35px rgba(130, 50, 255, .18),
+        inset 0 0 30px rgba(120, 50, 255, .05);
+    backdrop-filter: blur(15px);
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 18px rgba(190, 100, 255, .8);
+}
+
+.subtitle {
+    color: #c8bddc;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    min-height: 65px;
+    position: relative;
+}
+
+button {
+    border: none;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 15px 27px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.yes {
+    background: linear-gradient(135deg, #9b4dff, #d45cff);
+    color: white;
+    box-shadow: 0 0 25px rgba(190, 70, 255, .45);
+}
+
+.yes:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px rgba(210, 80, 255, .7);
+}
+
+.no {
+    background: #21182f;
+    color: #bdaeca;
+    border: 1px solid rgba(180, 100, 255, .25);
+    position: fixed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.option {
+    padding: 20px 10px;
+    border-radius: 18px;
+    background: rgba(30, 20, 55, .8);
+    border: 1px solid rgba(160, 80, 255, .25);
+    color: white;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.option:hover {
+    transform: translateY(-4px);
+    border-color: #a84cff;
+    box-shadow: 0 0 20px rgba(160, 70, 255, .3);
+}
+
+.locked {
+    opacity: .65;
+}
+
+.lock-message {
+    margin-top: 20px;
+    min-height: 25px;
+    color: #d99cff;
+    font-size: 14px;
+}
+
+.success {
+    font-size: 20px;
+    line-height: 2;
+}
+
+.success span {
+    color: #d66cff;
+}
+
+.back {
+    margin-top: 25px;
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #39294d;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- صفحه اول -->
+    <section id="page1">
+        <h1>یه سؤال مهم دارم... 💜</h1>
+        <p class="subtitle">با من میای یه دیت؟ 👀</p>
+
+        <div class="buttons">
+            <button class="yes" onclick="goToPage(2)">
+                بله 🥰
+            </button>
+
+            <button class="no" id="noButton">
+                خیر 💔
+            </button>
+        </div>
+    </section>
+
+
+    <!-- صفحه دوم -->
+    <section id="page2" class="hidden">
+        <h1>خب حالا کجا بریم؟ 🎮</h1>
+        <p class="subtitle">یکی رو انتخاب کن 😌</p>
+
+        <div class="options">
+
+            <div class="option locked" onclick="lockedMessage('کافه')">
+                ☕<br>
+                کافه
+            </div>
+
+            <div class="option locked" onclick="lockedMessage('رستوران')">
+                🍽️<br>
+                رستوران
+            </div>
+
+            <div class="option locked" onclick="lockedMessage('سینما')">
+                🎬<br>
+                سینما
+            </div>
+
+            <div class="option" onclick="goToPage(3)">
+                🎮<br>
+                گیم‌نت
+            </div>
+
+        </div>
+
+        <div id="lockMessage" class="lock-message"></div>
+    </section>
+
+
+    <!-- صفحه سوم -->
+    <section id="page3" class="hidden">
+
+        <h1>عالیه 😎🎮</h1>
+
+        <p class="subtitle">
+            حالا چه ساعتی برات بهتره؟
+        </p>
+
+        <div class="options">
+
+            <div class="option" onclick="selectTime('۶ عصر')">
+                🕕<br>
+                ۶ عصر
+            </div>
+
+            <div class="option" onclick="selectTime('۷ عصر')">
+                🕖<br>
+                ۷ عصر
+            </div>
+
+            <div class="option" onclick="selectTime('۸ شب')">
+                🕗<br>
+                ۸ شب
+            </div>
+
+            <div class="option" onclick="selectTime('۹ شب')">
+                🕘<br>
+                ۹ شب
+            </div>
+
+        </div>
+
+        <div id="selectedTime" class="lock-message"></div>
+
+        <button class="yes hidden" id="confirmButton" onclick="goToPage(4)">
+            تأیید نهایی 💜
+        </button>
+
+    </section>
+
+
+    <!-- صفحه چهارم -->
+    <section id="page4" class="hidden">
+
+        <h1>قرارمون ثبت شد! 💜</h1>
+
+        <div class="success">
+
+            🎮 مکان:
+            <span>گیم‌نت</span>
+
+            <br>
+
+            ⏰ ساعت:
+            <span id="finalTime"></span>
+
+            <br><br>
+
+            پس دیگه قرارمون قطعی شد 😎❤️
+
+        </div>
+
+        <button class="back" onclick="location.reload()">
+            از اول ببینیم؟
+        </button>
+
+    </section>
+
+</div>
+
+
+<script>
+
+let selectedTimeValue = "";
+
+
+/* =========================
+   دکمه خیر فرار می‌کند
+========================= */
+
+const noButton = document.getElementById("noButton");
+
+function moveNoButton() {
+
+    const padding = 20;
+
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const x = Math.max(
+        padding,
+        Math.random() * maxX
+    );
+
+    const y = Math.max(
+        padding,
+        Math.random() * maxY
+    );
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+
+/* لمس و نزدیک شدن باعث فرار می‌شود */
+
+noButton.addEventListener("mouseenter", moveNoButton);
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+noButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+
+/* =========================
+   تغییر صفحه
+========================= */
+
+function goToPage(pageNumber) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById("page" + pageNumber)
+        .classList.remove("hidden");
+}
+
+
+/* =========================
+   گزینه‌های قفل
+========================= */
+
+function lockedMessage(name) {
+
+    const message = document.getElementById("lockMessage");
+
+    const messages = [
+        "این گزینه فعلاً قفله 🔒",
+        "نه نه 😏 این یکی قفله!",
+        "این مسیر فعلاً اجازه ورود نداره 🔐",
+        "این گزینه رو نمی‌تونیم انتخاب کنیم 😂"
+    ];
+
+    message.textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+}
+
+
+/* =========================
+   انتخاب ساعت
+========================= */
+
+function selectTime(time) {
+
+    selectedTimeValue = time;
+
+    document.getElementById("selectedTime")
+        .textContent = "انتخاب شد: " + time + " 💜";
+
+    document.getElementById("confirmButton")
+        .classList.remove("hidden");
+}
+
+
+/* =========================
+   تأیید نهایی
+========================= */
+
+function finalResult() {
+
+    document.getElementById("finalTime")
+        .textContent = selectedTimeValue;
+
+}
+
+
+/* وقتی وارد صفحه چهارم می‌شویم */
+
+const originalGoToPage = goToPage;
+
+goToPage = function(pageNumber) {
+
+    originalGoToPage(pageNumber);
+
+    if (pageNumber === 4) {
+        finalResult();
+    }
+
+};
+
+</script>
+
+</body>
+</html>  
